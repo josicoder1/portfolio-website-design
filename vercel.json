@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "name": "jsphtadesse-8293",
+  "builds": [
+    { "src": "package.json", "use": "@vercel/static-build" }
+  ],
+  "routes": []
+}

@@ -1,0 +1,146 @@
+"use client"
+
+import { motion } from "framer-motion"
+import {
+  Blocks,
+  Database,
+  FileCode2,
+  GitBranch,
+  Globe,
+  Layers,
+  Server,
+  Settings,
+  Smartphone,
+  Terminal,
+  TestTube,
+  Workflow,
+} from "lucide-react"
+import { SkillCard } from "./skill-card"
+
+const skillCategories = [
+  {
+    title: "Frontend",
+    description: "Building responsive, accessible user interfaces",
+    skills: [
+      { icon: FileCode2, name: "React / Next.js", level: "Expert" },
+      { icon: Blocks, name: "TypeScript", level: "Expert" },
+      { icon: Layers, name: "Tailwind CSS", level: "Expert" },
+      { icon: Smartphone, name: "React Native", level: "Advanced" },
+    ],
+  },
+  {
+    title: "Backend",
+    description: "Scalable APIs and server-side solutions",
+    skills: [
+      { icon: Server, name: "Node.js", level: "Expert" },
+      { icon: Database, name: "PostgreSQL", level: "Advanced" },
+      { icon: Globe, name: "GraphQL", level: "Advanced" },
+      { icon: Workflow, name: "REST APIs", level: "Expert" },
+    ],
+  },
+  {
+    title: "Tools & DevOps",
+    description: "Modern development workflow and deployment",
+    skills: [
+      { icon: GitBranch, name: "Git / GitHub", level: "Expert" },
+      { icon: Terminal, name: "Docker", level: "Advanced" },
+      { icon: Settings, name: "AWS / Vercel", level: "Advanced" },
+      { icon: TestTube, name: "Jest / Testing", level: "Advanced" },
+    ],
+  },
+]
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
+
+export function SkillsSection() {
+  return (
+    <section
+      id="skills"
+      className="py-24"
+      aria-labelledby="skills-heading"
+    >
+      <div className="container mx-auto px-6">
+        <motion.div
+          className="max-w-3xl mx-auto text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="text-primary font-mono text-sm tracking-wider uppercase mb-4">
+            Skills & Technologies
+          </p>
+          <h2
+            id="skills-heading"
+            className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-balance"
+          >
+            My technical toolkit
+          </h2>
+          <p className="text-muted-foreground text-pretty">
+            I work with modern technologies and frameworks to build scalable,
+            performant applications. Here are some of my core competencies.
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          {skillCategories.map((category) => (
+            <motion.article
+              key={category.title}
+              variants={cardVariants}
+              className="p-6 rounded-2xl bg-card/50 border border-border"
+              aria-labelledby={`skill-category-${category.title.toLowerCase()}`}
+            >
+              <h3
+                id={`skill-category-${category.title.toLowerCase()}`}
+                className="text-lg font-semibold text-foreground mb-2"
+              >
+                {category.title}
+              </h3>
+              <p className="text-sm text-muted-foreground mb-6 text-pretty">
+                {category.description}
+              </p>
+              <ul className="space-y-3" role="list" aria-label={`${category.title} skills`}>
+                {category.skills.map((skill, index) => (
+                  <li key={skill.name}>
+                    <SkillCard
+                      icon={skill.icon}
+                      name={skill.name}
+                      level={skill.level}
+                      delay={index * 0.1}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
