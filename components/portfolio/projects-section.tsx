@@ -12,9 +12,9 @@ const projects = [
     description:
       "Build an AI-powered Resume Analyzer with React, React Router, and Puter.js! Create job listings, upload candidate resumes, and use AI to automatically evaluate and match resumes to job requirements.",
     tags: ["TypeScript", "React", "Tailwind"],
-    image: "/ai.svg",
+    image: "/ai1.png",
     githubUrl: "https://github.com/josicoder1/ai-resume-analyzer",
-    liveUrl: "https://ai-resume-analyzer-3qvg.vercel.app/upload",
+    liveUrl: "https://ai-resume-analyzer-215r-2efsgzc1x-jsphtadesse-8293s-projects.vercel.app",
     featured: true,
   },
   {
@@ -24,7 +24,7 @@ const projects = [
     tags: ["React", "vite"],
     image: "/coffee.png",
     githubUrl: "https://github.com/josicoder1/Coffee-Website",
-    liveUrl: "coffee-website-fbk1gatg0-jsphtadesse-8293s-projects.vercel.app",
+    liveUrl: "https://coffee-website-sigma-three.vercel.app",
   },
   {
     title: "calculator",
@@ -33,7 +33,7 @@ const projects = [
     tags: ["html", "css", "javascript"],
     image: "/cal.png",
     githubUrl: "https://github.com/josicoder1/Calculator-",
-    liveUrl: "calculator-lc37kwavx-jsphtadesse-8293s-projects.vercel.app",
+    liveUrl: "https://calculator-gamma-azure-21.vercel.app",
   },
   {
     title: "Finance Dashboard",
