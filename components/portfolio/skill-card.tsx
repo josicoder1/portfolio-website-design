@@ -18,7 +18,7 @@ export function SkillCard({ icon: Icon, name, level, delay = 0 }: SkillCardProps
       viewport={{ once: true }}
       transition={{ delay, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ x: 4 }}
-      className="group flex items-center gap-3 p-4 rounded-xl bg-card border border-border hover:border-primary/50 hover:bg-card/80 transition-all duration-300 focus-within:ring-2 focus-within:ring-ring"
+      className="group flex items-center gap-3 p-4 rounded-xl bg-card/10 border border-border hover:border-primary/50 hover:bg-card/40 transition-all duration-300 focus-within:ring-2 focus-within:ring-ring"
       role="listitem"
     >
       <div

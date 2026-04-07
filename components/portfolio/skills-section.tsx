@@ -113,7 +113,7 @@ export function SkillsSection() {
             <motion.article
               key={category.title}
               variants={cardVariants}
-              className="p-6 rounded-2xl bg-card/50 border border-border"
+              className="p-6 rounded-2xl bg-card/10 border border-border"
               aria-labelledby={`skill-category-${category.title.toLowerCase()}`}
             >
               <h3

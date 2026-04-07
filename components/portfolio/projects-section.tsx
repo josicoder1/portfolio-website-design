@@ -77,7 +77,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-24 bg-card/50"
+      className="py-24 bg-card/10"
       aria-labelledby="projects-heading"
     >
       <div className="container mx-auto px-6">
@@ -128,7 +128,7 @@ export function ProjectsSection() {
         >
           <Button asChild variant="outline" size="lg" className="group bg-transparent">
             <Link
-              href="https://github.com"
+              href="https://github.com/josicoder1"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View all projects on GitHub (opens in new tab)"

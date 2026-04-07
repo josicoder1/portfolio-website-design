@@ -67,22 +67,30 @@ export function ContactSection() {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus("idle")
+    try {
+      // Construct mailto link to open user's email client and send to target email
+      const to = "jovian1089@gmail.com"
+      const subject = encodeURIComponent(`Message from ${formData.name || formData.email}`)
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+      // Open the user's mail client
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`
 
-    setIsSubmitting(false)
-    setSubmitStatus("success")
-    setFormData({ name: "", email: "", message: "" })
-
-    // Reset status after 3 seconds
-    setTimeout(() => setSubmitStatus("idle"), 3000)
+      setSubmitStatus("success")
+      setFormData({ name: "", email: "", message: "" })
+    } catch (err) {
+      setSubmitStatus("error")
+    } finally {
+      setIsSubmitting(false)
+      // Reset status after 3 seconds
+      setTimeout(() => setSubmitStatus("idle"), 3000)
+    }
   }
 
   return (
     <section
       id="contact"
-      className="py-24 bg-card/50"
+      className="py-24 bg-card/10"
       aria-labelledby="contact-heading"
     >
       <div className="container mx-auto px-6">

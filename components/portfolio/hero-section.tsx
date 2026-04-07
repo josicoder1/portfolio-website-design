@@ -61,20 +61,14 @@ export function HeroSection() {
   return (
     <section
       id="main-content"
-      className="relative min-h-screen md:pl-[var(--sidebar-width)]"
+      className="relative h-screen max-h-screen bg-card/10 md:pl-[var(--sidebar-width)]"
       aria-labelledby="hero-heading"
     >
-      {/* Subtle gradient background */}
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/8 via-background to-background"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 min-h-screen">
-          <div className="grid lg:grid-cols-[320px_1fr] lg:gap-x-2 min-h-screen">
+      <div className="relative z-10 h-full">
+          <div className="h-full grid lg:grid-cols-[320px_1fr] lg:gap-x-2 items-center">
           {/* Left Column - Sticky Navigation */}
           <motion.div
-            className="hidden lg:flex flex-col justify-between p-4 pt-32"
+            className="hidden lg:flex flex-col justify-between p-8 h-full"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
@@ -140,9 +134,9 @@ export function HeroSection() {
           </motion.div>
 
           {/* Right Column - Main Content */}
-          <div className="flex flex-col items-center justify-center pl-4 pr-6 py-20 lg:pl-8 lg:pr-16 lg:py-12">
+          <div className="flex flex-col items-center justify-center h-full w-full px-6 lg:pl-8 lg:pr-16">
             <motion.div
-              className="max-w-4xl w-full"
+              className="w-full h-full flex items-center justify-center"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
@@ -156,7 +150,7 @@ export function HeroSection() {
               </motion.div>
 
                 {/* Main Heading with Letter Animation */}
-              <div className="space-y-8 w-full">
+              <div className="space-y-8 w-full px-4 lg:px-0">
                 <motion.h1
                   id="hero-heading"
                   className="sr-only"
