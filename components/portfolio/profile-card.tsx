@@ -33,10 +33,10 @@ export default function ProfileCard() {
 
                 <div className="flex-1 text-left lg:text-left">
                   <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">Joseph Coder</h3>
-                  <p className="mt-2 text-lg text-muted-foreground">Senior AI/ML Engineer & Tech Content Creator</p>
+                  <p className="mt-2 text-lg text-muted-foreground">am software engineer</p>
 
                   <p className="mt-4 text-sm text-muted-foreground max-w-[60ch]">
-                    I build research-forward AI systems and create technical content that helps engineers ship faster. Currently focused on scalable model infra and interpretability tooling.
+                    I build clean, functional software solutions using modern technologies.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -71,40 +71,6 @@ export default function ProfileCard() {
                     >
                       <UpworkIcon />
                       Upwork
-                    </Link>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link
-                      href="#"
-                      aria-label="Twitter"
-                      className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex items-center gap-2"
-                    >
-                      <Twitter size={16} />
-                      Twitter
-                    </Link>
-                    <Link
-                      href="#"
-                      aria-label="Instagram"
-                      className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex items-center gap-2"
-                    >
-                      <Instagram size={16} />
-                      Instagram
-                    </Link>
-                    <Link
-                      href="#"
-                      aria-label="YouTube"
-                      className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex items-center gap-2"
-                    >
-                      <Youtube size={16} />
-                      YouTube
-                    </Link>
-                    <Link
-                      href="#"
-                      aria-label="Hashnode"
-                      className="px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex items-center gap-2"
-                    >
-                      Hashnode
                     </Link>
                   </div>
                 </div>
