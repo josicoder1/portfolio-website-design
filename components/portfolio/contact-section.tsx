@@ -1,15 +1,15 @@
 "use client"
 
-import React from "react"
-import { useState } from "react"
+import React, { useRef, useState } from "react"
 import Link from "next/link"
-import { Github, Linkedin, Mail, MapPin, Send, Loader2 } from "lucide-react"
+import { Github, Linkedin, Loader2, MapPin, Send } from "lucide-react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { UpworkIcon } from "@/components/icons/upwork-icon" // Import UpworkIcon
+import { FORMSUBMIT_ENDPOINT } from "@/lib/contact"
 
 const socialLinks = [
   {
@@ -60,30 +60,59 @@ export function ContactSection() {
     email: "",
     message: "",
   })
+  const [honey, setHoney] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const scheduleStatusReset = () => {
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current)
+    statusTimerRef.current = setTimeout(() => setSubmitStatus("idle"), 5000)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (honey) {
+      setSubmitStatus("success")
+      setFormData({ name: "", email: "", message: "" })
+      scheduleStatusReset()
+      return
+    }
+
     setIsSubmitting(true)
     setSubmitStatus("idle")
-    try {
-      // Construct mailto link to open user's email client and send to target email
-      const to = "jovian1089@gmail.com"
-      const subject = encodeURIComponent(`Message from ${formData.name || formData.email}`)
-      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)
 
-      // Open the user's mail client
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Message from ${formData.name || formData.email}`,
+          _replyto: formData.email,
+        }),
+      })
+
+      const data = await response.json().catch(() => null)
+      const isSuccess = response.ok && (data?.success === true || data?.success === "true")
+
+      if (!isSuccess) {
+        throw new Error("Submission failed")
+      }
 
       setSubmitStatus("success")
       setFormData({ name: "", email: "", message: "" })
-    } catch (err) {
+      scheduleStatusReset()
+    } catch {
       setSubmitStatus("error")
+      scheduleStatusReset()
     } finally {
       setIsSubmitting(false)
-      // Reset status after 3 seconds
-      setTimeout(() => setSubmitStatus("idle"), 3000)
     }
   }
 
@@ -126,24 +155,6 @@ export function ContactSection() {
             viewport={{ once: true, margin: "-50px" }}
           >
             <motion.div variants={itemVariants} className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div
-                  className="p-3 rounded-none border border-border bg-background text-primary"
-                  aria-hidden="true"
-                >
-                  <Mail size={22} />
-                </div>
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Email</p>
-                  <Link
-                    href="mailto:jovian1089@gmail.com"
-                    className="text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring font-mono text-sm"
-                  >
-                    jovian1089@gmail.com
-                  </Link>
-                </div>
-              </div>
-
               <div className="flex items-center gap-4">
                 <div
                   className="p-3 rounded-none border border-border bg-background text-primary"
@@ -205,6 +216,16 @@ export function ContactSection() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <form onSubmit={handleSubmit} className="space-y-6" aria-label="Contact form">
+              <input
+                type="text"
+                name="_honey"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
                 <Input

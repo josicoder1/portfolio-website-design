@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Github, Linkedin, Twitter } from "lucide-react"
+import { Github, Linkedin } from "lucide-react"
 import { UpworkIcon } from "@/components/icons/upwork-icon"
 import { motion } from "framer-motion"
 
@@ -61,21 +61,24 @@ export function Footer() {
           {/* Social Links */}
           <nav aria-label="Social media links">
             <ul className="flex items-center gap-3" role="list">
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
-                    <Link
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 rounded-none border border-border text-muted-foreground hover:text-foreground hover:border-primary hover:text-primary transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring inline-flex"
-                      aria-label={`${social.label} (opens in new tab)`}
-                    >
-                      <social.icon size={18} aria-hidden="true" />
-                    </Link>
-                  </motion.div>
-                </li>
-              ))}
+              {socialLinks.map((social) => {
+                const isExternal = social.href.startsWith("http")
+                return (
+                  <li key={social.label}>
+                    <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+                      <Link
+                        href={social.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="p-2.5 rounded-none border border-border text-muted-foreground hover:text-foreground hover:border-primary hover:text-primary transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring inline-flex"
+                        aria-label={isExternal ? `${social.label} (opens in new tab)` : social.label}
+                      >
+                        <social.icon size={18} aria-hidden="true" />
+                      </Link>
+                    </motion.div>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         </div>

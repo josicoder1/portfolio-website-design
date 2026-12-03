@@ -116,19 +116,22 @@ export function HeroSection() {
               transition={{ delay: 0.6 }}
             >
               <ul className="flex gap-3">
-                {socialLinks.map((social) => (
-                  <li key={social.label}>
-                    <Link
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
-                      aria-label={`${social.label} (opens in new tab)`}
-                    >
-                      <social.icon size={18} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
+                {socialLinks.map((social) => {
+                  const isExternal = social.href.startsWith("http")
+                  return (
+                    <li key={social.label}>
+                      <Link
+                        href={social.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
+                        aria-label={isExternal ? `${social.label} (opens in new tab)` : social.label}
+                      >
+                        <social.icon size={18} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </motion.nav>
           </motion.div>
@@ -211,19 +214,22 @@ export function HeroSection() {
                 <motion.div variants={itemVariants} className="lg:hidden pt-8">
                   <nav aria-label="Social media links">
                     <ul className="flex gap-3">
-                      {socialLinks.map((social) => (
-                        <li key={social.label}>
-                          <Link
-                            href={social.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
-                            aria-label={`${social.label} (opens in new tab)`}
-                          >
-                            <social.icon size={20} aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
+                      {socialLinks.map((social) => {
+                        const isExternal = social.href.startsWith("http")
+                        return (
+                          <li key={social.label}>
+                            <Link
+                              href={social.href}
+                              target={isExternal ? "_blank" : undefined}
+                              rel={isExternal ? "noopener noreferrer" : undefined}
+                              className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
+                              aria-label={isExternal ? `${social.label} (opens in new tab)` : social.label}
+                            >
+                              <social.icon size={20} aria-hidden="true" />
+                            </Link>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </nav>
                 </motion.div>
