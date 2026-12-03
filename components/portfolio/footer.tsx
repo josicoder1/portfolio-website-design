@@ -36,7 +36,7 @@ export function Footer() {
           {/* Logo */}
           <Link
             href="/"
-            className="text-lg font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
+            className="text-lg font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="joseph | developer - Back to top"
           >
             Jo<span className="text-primary">.</span>seph
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
+                    className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-1"
                   >
                     {link.label}
                   </Link>
@@ -68,10 +68,10 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex"
+                      className="p-2.5 rounded-none border border-border text-muted-foreground hover:text-foreground hover:border-primary hover:text-primary transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring inline-flex"
                       aria-label={`${social.label} (opens in new tab)`}
                     >
-                      <social.icon size={20} aria-hidden="true" />
+                      <social.icon size={18} aria-hidden="true" />
                     </Link>
                   </motion.div>
                 </li>

@@ -6,12 +6,17 @@ import { Badge } from "@/components/ui/badge"
 const experiences = [
   {
     type: "Internship",
-    title: "on going",
+    title: "Full-Stack Developer Intern",
     organization: "INSA",
     period: "2026",
     description:
-      "Working on real-world frontend and backend tasks, learning industry best practices, and improving full-stack development skills using modern technologies.",
-    skills: ["React", "Node.js","PHP", "AWS", "MongoDB", "Mysql"],
+      "Worked on the ITAS Tax Audit Management System for Ethiopia's Ministry of Revenue, contributing across frontend and backend development with React, Spring Boot, and cloud PostgreSQL, alongside business analysis and system design.",
+    skills: [
+      "React",
+      "Spring Boot",
+      "PostgreSQL (Cloud)",
+      "Business Analysis & System Design",
+    ],
   },
   {
     type: "Junior Full-Stack Developer",
@@ -20,7 +25,7 @@ const experiences = [
     period: "jan 2025 - 2025",
     description:
       "Built full-stack web applications with responsive UI, backend logic, and database integration while improving code quality and system design skills.",
-    skills: ["React", "Node.js", "PHP", "MongoDB", "Mysql", "HTML", "Css", "Bootstrap", "Tailwind"],
+    skills: ["React", "Node.js", "PHP", "MySQL", "MongoDB", "XAMPP", "HTML", "CSS", "Bootstrap", "Tailwind"],
   },
   {
     type: "Junior Frontend Developer",
@@ -68,7 +73,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-24"
+      className="py-24 border-b border-border bg-card/5"
       aria-labelledby="experience-heading"
     >
       <div className="container mx-auto px-6">
@@ -116,9 +121,9 @@ export function ExperienceSection() {
                   index % 2 === 0 ? "md:flex-row-reverse" : ""
                 }`}
               >
-                {/* Timeline dot */}
+                {/* Timeline dot - sharp rotated diamond */}
                 <motion.div
-                  className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background md:-translate-x-1/2 -translate-x-1/2"
+                  className="absolute left-0 md:left-1/2 w-3.5 h-3.5 rotate-45 bg-primary border-2 border-background md:-translate-x-1/2 -translate-x-1/2"
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
@@ -134,9 +139,9 @@ export function ExperienceSection() {
                   aria-label={`${item.title} at ${item.organization}`}
                 >
                   <motion.div
-                    whileHover={{ scale: 1.02 }}
+                    whileHover={{ scale: 1.01 }}
                     transition={{ duration: 0.2 }}
-                    className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors"
+                    className="p-6 rounded-none bg-card/20 border border-border hover:border-primary/60 transition-colors"
                   >
                     <div
                       className={`flex items-center gap-2 mb-2 ${

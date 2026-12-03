@@ -47,7 +47,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="py-24 bg-card/50"
+      className="py-24 border-b border-border bg-card/10"
       aria-labelledby="about-heading"
     >
       <div className="container mx-auto px-6">
@@ -79,7 +79,7 @@ export function AboutSection() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-muted-foreground leading-relaxed text-pretty">
-              I&apos;m a Full-Stack Developer. I specialize in React, Node.js, and MongoDb,
+              I&apos;m a Full-Stack Developer. I specialize in React, Node.js, Spring Boot, and MongoDB,
               with a strong focus on creating intuitive user experiences.
             </p>
             <p className="text-muted-foreground leading-relaxed text-pretty">
@@ -97,26 +97,22 @@ export function AboutSection() {
 
             {/* Quick Stats */}
             <motion.div
-              className="grid grid-cols-3 gap-4 pt-6"
+              className="grid grid-cols-1 gap-4 pt-6"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <motion.div variants={itemVariants} className="text-center p-4 rounded-xl bg-secondary/50">
-                <p className="text-2xl md:text-3xl font-bold text-primary">2+</p>
-                <p className="text-sm text-muted-foreground">Years Exp. on Studying</p>
-              </motion.div>
-              <motion.div variants={itemVariants} className="text-center p-4 rounded-xl bg-secondary/50">
-                <p className="text-2xl md:text-3xl font-bold text-primary">20+</p>
-                <p className="text-sm text-muted-foreground">Projects</p>
+              <motion.div variants={itemVariants} className="text-center p-5 rounded-none border border-border bg-card/20">
+                <p className="text-3xl font-mono font-bold text-primary">5th Year</p>
+                <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mt-1">Student</p>
               </motion.div>
             </motion.div>
           </motion.div>
 
           {/* Highlights */}
           <motion.div
-            className="space-y-6"
+            className="space-y-4"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -126,22 +122,22 @@ export function AboutSection() {
               <motion.article
                 key={item.title}
                 variants={itemVariants}
-                className="group p-6 rounded-xl bg-background border border-border hover:border-primary/50 transition-all duration-300 focus-within:ring-2 focus-within:ring-ring"
+                className="group p-6 rounded-none bg-card/20 border border-border hover:border-primary/60 transition-all duration-300 focus-within:ring-1 focus-within:ring-ring"
                 tabIndex={0}
                 aria-label={`${item.title}: ${item.description}`}
               >
                 <div className="flex items-start gap-4">
                   <div
-                    className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
+                    className="p-3 rounded-none border border-border bg-background text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
                     aria-hidden="true"
                   >
-                    <item.icon size={24} />
+                    <item.icon size={22} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-2">
+                    <h3 className="font-semibold text-foreground mb-1 text-base">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground text-pretty">
+                    <p className="text-sm text-muted-foreground text-pretty leading-relaxed">
                       {item.description}
                     </p>
                   </div>

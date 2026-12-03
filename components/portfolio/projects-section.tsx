@@ -2,16 +2,96 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ProjectCard } from "./project-card"
+import { ProjectCard, type ProjectCardProps } from "./project-card"
 
-const projects = [
+const projects: ProjectCardProps[] = [
+  {
+    title: "ITAS Audit System",
+    description:
+      "A full-stack Tax Audit Management System for Ethiopia’s Ministry of Revenue. It manages the complete audit lifecycle—from annual planning and case assignment to audit execution, quality assurance, approvals, and final reporting.",
+    tags: [
+      "React 19",
+      "Java 21",
+      "Spring Boot 3.2.5",
+      "Vite",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Keycloak",
+      "Docker",
+    ],
+    image: "/itas-audit.png",
+    githubUrl: "https://github.com/josicoder1/itas-audit-system",
+    liveUrl: "https://itas-audit-system.vercel.app/",
+    featured: true,
+    details: {
+      overview:
+        "A full-stack Tax Audit Management System for Ethiopia’s Ministry of Revenue. It manages the complete audit lifecycle—from annual planning and case assignment to audit execution, quality assurance, approvals, and final reporting.",
+      techStack: [
+        "React 19",
+        "Java 21",
+        "Spring Boot 3.2.5",
+        "Vite",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "JPA / Hibernate",
+        "Flyway",
+        "Keycloak OAuth2 / JWT",
+        "Docker",
+        "JUnit & Testcontainers",
+        "Server-Sent Events (SSE)",
+        "OpenAPI / Swagger",
+      ],
+      capabilities: [
+        "Annual audit planning and regional allocation",
+        "Tax audit case creation, routing, and hand-off",
+        "Desk, Comprehensive, Transfer Pricing, Issue, and Joint Audits",
+        "Review committee workflows and voting",
+        "Auditor and team-leader assignment",
+        "Evidence, findings, working papers, and audit reports",
+        "Quality assurance review",
+        "Role-based access control (RBAC)",
+        "Notifications and Server-Sent Events for live updates",
+        "REST API with Swagger/OpenAPI documentation",
+        "Mock development mode and production Keycloak security",
+      ],
+      structure: [
+        {
+          name: "backend/bs-taxaudit-core-server",
+          description: "Spring Boot REST API with modular layered architecture (API, application, domain, persistence, infrastructure)",
+        },
+        {
+          name: "frontend/back-office-ui",
+          description: "React back-office application with responsive dashboards and committee review workflows",
+        },
+        {
+          name: "frontend/taxpayer-portal-ui",
+          description: "Taxpayer portal interface for filing submissions and tracking",
+        },
+        {
+          name: "deployment/",
+          description: "PostgreSQL database migrations and Docker compose deployment scripts",
+        },
+      ],
+      architecture:
+        "The React frontend communicates with the Spring Boot API over HTTP/JSON. The backend uses layered architecture with API, application, domain, persistence, infrastructure, and external-engine adapter modules. PostgreSQL stores audit cases, users, workflows, organizational data, and audit history.",
+    },
+  },
+  {
+    title: "invoice-flow",
+    description:
+      "A full-stack Invoice & Proposal Generator SaaS built with React, React Router, and Spring Boot! Create and send professional invoices and proposals, let clients accept and e-sign proposals via public links, track payments, and get paid online with Stripe — all built for freelancers and small businesses to run their entire billing workflow.",
+    tags: ["React", "TypeScript", "Tailwind", "Java", "Spring Boot", "PostgreSQL", "Stripe"],
+    image: "/invoice-flow.png",
+    githubUrl: "https://github.com/josicoder1/InvoiceFlow",
+    featured: true,
+  },
   {
     title: "ai-resume-analyze",
     description:
       "Build an AI-powered Resume Analyzer with React, React Router, and Puter.js! Create job listings, upload candidate resumes, and use AI to automatically evaluate and match resumes to job requirements.",
-    tags: ["TypeScript", "React", "Tailwind"],
+    tags: ["TypeScript", "React", "Tailwind", "Junie Ai"],
     image: "/ai1.png",
     githubUrl: "https://github.com/josicoder1/ai-resume-analyzer",
     liveUrl: "https://ai-resume-analyzer-215r-2efsgzc1x-jsphtadesse-8293s-projects.vercel.app",
@@ -25,15 +105,6 @@ const projects = [
     image: "/coffee.png",
     githubUrl: "https://github.com/josicoder1/Coffee-Website",
     liveUrl: "https://coffee-website-sigma-three.vercel.app",
-  },
-  {
-    title: "calculator",
-    description:
-      "Calculator using HTML CSS JavaScript",
-    tags: ["html", "css", "javascript"],
-    image: "/cal.png",
-    githubUrl: "https://github.com/josicoder1/Calculator-",
-    liveUrl: "https://calculator-gamma-azure-21.vercel.app",
   },
   {
     title: "Finance Dashboard",
@@ -51,7 +122,7 @@ const projects = [
   },
 ]
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -61,7 +132,7 @@ const containerVariants = {
   },
 }
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
@@ -77,7 +148,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-24 bg-card/10"
+      className="py-24 border-b border-border bg-card/10"
       aria-labelledby="projects-heading"
     >
       <div className="container mx-auto px-6">

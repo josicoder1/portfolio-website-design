@@ -67,7 +67,7 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="text-xl font-semibold tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
+            className="text-xl font-semibold tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="joseph | developer - Home"
           >
             Jo<span className="text-primary">.</span>seph
@@ -79,7 +79,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md px-2 py-1"
+                  className="text-sm font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-2 py-1"
                 >
                   {link.label}
                 </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="rounded-none">
               <Link href="#contact">Get in Touch</Link>
             </Button>
           </div>
@@ -99,7 +99,7 @@ export function Navbar() {
             <ThemeToggle />
             <button
               type="button"
-              className="text-foreground p-2 rounded-lg hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-foreground p-2 rounded-none hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -134,7 +134,7 @@ export function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-4 py-2"
+                      className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-4 py-2 font-mono uppercase tracking-wider text-sm"
                       onClick={() => setIsOpen(false)}
                     >
                       {link.label}

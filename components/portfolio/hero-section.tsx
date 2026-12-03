@@ -61,14 +61,14 @@ export function HeroSection() {
   return (
     <section
       id="main-content"
-      className="relative h-screen max-h-screen bg-card/10 md:pl-[var(--sidebar-width)]"
+      className="relative min-h-screen border-b border-border bg-card/10 flex items-center pt-24 pb-16 lg:py-24"
       aria-labelledby="hero-heading"
     >
-      <div className="relative z-10 h-full">
-          <div className="h-full grid lg:grid-cols-[320px_1fr] lg:gap-x-2 items-center">
+      <div className="relative z-10 w-full">
+          <div className="grid lg:grid-cols-[340px_1fr] items-stretch">
           {/* Left Column - Sticky Navigation */}
           <motion.div
-            className="hidden lg:flex flex-col justify-between p-8 h-full"
+            className="hidden lg:flex flex-col justify-between p-8 lg:p-12 border-r border-border"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
@@ -115,17 +115,17 @@ export function HeroSection() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
-              <ul className="flex gap-4">
+              <ul className="flex gap-3">
                 {socialLinks.map((social) => (
                   <li key={social.label}>
                     <Link
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm inline-flex"
+                      className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
                       aria-label={`${social.label} (opens in new tab)`}
                     >
-                      <social.icon size={20} aria-hidden="true" />
+                      <social.icon size={18} aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -178,7 +178,7 @@ export function HeroSection() {
                     <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
                   I am a Junior **Backend Developer** focused on building the robust foundations that power 
                   modern web applications. Currently, I am engineering scalable server-side solutions using 
-                  <span className="text-foreground font-medium">Node.js, Express, and MongoDB</span>. 
+                  <span className="text-foreground font-medium">Node.js, Express, Spring Boot, and MongoDB</span>. 
                   I specialize in designing <span className="text-foreground font-medium">RESTful, Graphql APIs and optimizing database schemas</span> to ensure 
                   data is served securely and efficiently.
                 </motion.p>
@@ -210,17 +210,17 @@ export function HeroSection() {
                 {/* Mobile Social Links */}
                 <motion.div variants={itemVariants} className="lg:hidden pt-8">
                   <nav aria-label="Social media links">
-                    <ul className="flex gap-5">
+                    <ul className="flex gap-3">
                       {socialLinks.map((social) => (
                         <li key={social.label}>
                           <Link
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm inline-flex"
+                            className="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-border p-2.5 rounded-none hover:border-primary hover:text-primary inline-flex"
                             aria-label={`${social.label} (opens in new tab)`}
                           >
-                            <social.icon size={22} aria-hidden="true" />
+                            <social.icon size={20} aria-hidden="true" />
                           </Link>
                         </li>
                       ))}

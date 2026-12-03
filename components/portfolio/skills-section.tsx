@@ -3,11 +3,14 @@
 import { motion } from "framer-motion"
 import {
   Blocks,
+  Code2,
   Database,
   FileCode2,
   GitBranch,
   Globe,
   Layers,
+  Leaf,
+  Package,
   Server,
   Settings,
   Smartphone,
@@ -33,6 +36,9 @@ const skillCategories = [
     description: "Scalable APIs and server-side solutions",
     skills: [
       { icon: Server, name: "Node.js", level: "Expert" },
+      { icon: Leaf, name: "Spring Boot", level: "Advanced" },
+      { icon: Code2, name: "PHP", level: "Advanced" },
+      { icon: Database, name: "MySQL", level: "Advanced" },
       { icon: Database, name: "PostgreSQL", level: "Advanced" },
       { icon: Globe, name: "GraphQL", level: "Advanced" },
       { icon: Workflow, name: "REST APIs", level: "Expert" },
@@ -44,6 +50,7 @@ const skillCategories = [
     skills: [
       { icon: GitBranch, name: "Git / GitHub", level: "Expert" },
       { icon: Terminal, name: "Docker", level: "Advanced" },
+      { icon: Package, name: "XAMPP", level: "Advanced" },
       { icon: Settings, name: "AWS / Vercel", level: "Advanced" },
       { icon: TestTube, name: "Jest / Testing", level: "Advanced" },
     ],
@@ -76,7 +83,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-24"
+      className="py-24 border-b border-border bg-card/5"
       aria-labelledby="skills-heading"
     >
       <div className="container mx-auto px-6">
@@ -113,7 +120,7 @@ export function SkillsSection() {
             <motion.article
               key={category.title}
               variants={cardVariants}
-              className="p-6 rounded-2xl bg-card/10 border border-border"
+              className="p-6 rounded-none bg-card/20 border border-border"
               aria-labelledby={`skill-category-${category.title.toLowerCase()}`}
             >
               <h3

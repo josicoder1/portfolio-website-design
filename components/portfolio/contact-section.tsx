@@ -90,7 +90,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-24 bg-card/10"
+      className="py-24 border-b border-border bg-card/10"
       aria-labelledby="contact-heading"
     >
       <div className="container mx-auto px-6">
@@ -128,16 +128,16 @@ export function ContactSection() {
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="flex items-center gap-4">
                 <div
-                  className="p-3 rounded-lg bg-primary/10 text-primary"
+                  className="p-3 rounded-none border border-border bg-background text-primary"
                   aria-hidden="true"
                 >
-                  <Mail size={24} />
+                  <Mail size={22} />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
+                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Email</p>
                   <Link
                     href="mailto:jovian1089@gmail.com"
-                    className="text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+                    className="text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring font-mono text-sm"
                   >
                     jovian1089@gmail.com
                   </Link>
@@ -146,20 +146,20 @@ export function ContactSection() {
 
               <div className="flex items-center gap-4">
                 <div
-                  className="p-3 rounded-lg bg-primary/10 text-primary"
+                  className="p-3 rounded-none border border-border bg-background text-primary"
                   aria-hidden="true"
                 >
-                  <MapPin size={24} />
+                  <MapPin size={22} />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
-                  <p className="text-foreground">Addis Abeba, ET</p>
+                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Location</p>
+                  <p className="text-foreground text-sm font-mono">Addis Abeba, ET</p>
                 </div>
               </div>
             </motion.div>
 
             <motion.div variants={itemVariants} className="pt-6 border-t border-border">
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-4">
                 Connect with me
               </p>
               <nav aria-label="Social media profiles">
@@ -171,20 +171,20 @@ export function ContactSection() {
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-4 p-3 rounded-lg bg-background border border-border hover:border-primary/50 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="flex items-center gap-4 p-3 rounded-none bg-card/20 border border-border hover:border-primary/60 transition-colors group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                           aria-label={`${social.label}: ${social.username} (opens in new tab)`}
                         >
                           <div
-                            className="p-2 rounded-lg bg-secondary text-muted-foreground group-hover:text-primary transition-colors"
+                            className="p-2 rounded-none border border-border bg-background text-muted-foreground group-hover:text-primary transition-colors"
                             aria-hidden="true"
                           >
-                            <social.icon size={20} />
+                            <social.icon size={18} />
                           </div>
                           <div>
                             <p className="text-sm font-medium text-foreground">
                               {social.label}
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs font-mono text-muted-foreground">
                               {social.username}
                             </p>
                           </div>
