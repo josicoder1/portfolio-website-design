@@ -31,15 +31,15 @@ export function Footer() {
       transition={{ duration: 0.5 }}
       role="contentinfo"
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <Link
             href="/"
-            className="text-lg font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="font-mono text-lg font-bold text-primary hover:text-primary/80 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="joseph | developer - Back to top"
           >
-            Jo<span className="text-primary">.</span>seph
+            Jo<span className="text-foreground">.</span>seph
           </Link>
 
           {/* Navigation */}
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-1"
+                    className="font-mono text-xs capitalize text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-1"
                   >
                     {link.label}
                   </Link>

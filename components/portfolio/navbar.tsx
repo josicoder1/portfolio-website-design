@@ -63,14 +63,14 @@ export function Navbar() {
       }`}
       role="banner"
     >
-      <nav className="container mx-auto px-6 py-4" aria-label="Main navigation">
+      <nav className="container mx-auto px-8 sm:px-12 lg:px-16 py-4" aria-label="Main navigation">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="text-xl font-semibold tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="font-mono text-lg font-bold tracking-tight text-primary hover:text-primary/80 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="joseph | developer - Home"
           >
-            Jo<span className="text-primary">.</span>seph
+            Jo<span className="text-foreground">.</span>seph
           </Link>
 
           {/* Desktop Navigation */}
@@ -79,7 +79,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-2 py-1"
+                  className="font-mono text-sm capitalize text-muted-foreground hover:text-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-2 py-1"
                 >
                   {link.label}
                 </Link>
@@ -134,7 +134,7 @@ export function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-4 py-2 font-mono uppercase tracking-wider text-sm"
+                      className="font-mono text-sm capitalize text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring px-4 py-2"
                       onClick={() => setIsOpen(false)}
                     >
                       {link.label}

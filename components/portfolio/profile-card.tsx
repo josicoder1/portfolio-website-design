@@ -10,7 +10,7 @@ export default function ProfileCard() {
 
   return (
     <section id="profile" className="py-20 border-b border-border bg-card/5">
-      <div className="container mx-auto px-6 max-w-5xl">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16 max-w-5xl">
         <div className="relative border border-border bg-card/20 backdrop-blur-xs p-6 md:p-10">
           {/* Decorative Sharp Corner Accents */}
           <div className="absolute -top-[1px] -left-[1px] w-3 h-3 border-t-2 border-l-2 border-primary" />
@@ -45,7 +45,7 @@ export default function ProfileCard() {
             <div className="flex-1 text-center md:text-left">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-border pb-4 mb-4">
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground uppercase">
+                  <h3 className="font-mono text-2xl md:text-3xl font-bold tracking-tight text-foreground uppercase">
                     Joseph Coder
                   </h3>
                   <p className="text-xs font-mono tracking-widest text-primary uppercase mt-1">

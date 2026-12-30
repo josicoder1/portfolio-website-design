@@ -151,7 +151,7 @@ export function ProjectsSection() {
       className="py-24 border-b border-border bg-card/10"
       aria-labelledby="projects-heading"
     >
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
         <motion.div
           className="max-w-3xl mx-auto text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -164,7 +164,7 @@ export function ProjectsSection() {
           </p>
           <h2
             id="projects-heading"
-            className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-balance"
+            className="font-mono text-3xl md:text-4xl font-bold text-primary mb-6 text-balance"
           >
             Projects I&apos;ve built
           </h2>

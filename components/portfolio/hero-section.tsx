@@ -64,11 +64,11 @@ export function HeroSection() {
       className="relative min-h-screen border-b border-border bg-card/10 flex items-center pt-24 pb-16 lg:py-24"
       aria-labelledby="hero-heading"
     >
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 container mx-auto px-8 sm:px-12 lg:px-16">
           <div className="grid lg:grid-cols-[340px_1fr] items-stretch">
           {/* Left Column - Sticky Navigation */}
           <motion.div
-            className="hidden lg:flex flex-col justify-between p-8 lg:p-12 border-r border-border"
+            className="hidden lg:flex flex-col justify-between py-8 pr-8 lg:py-12 lg:pr-12 border-r border-border"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
@@ -76,10 +76,10 @@ export function HeroSection() {
             <div className="space-y-12">
               {/* Name and Title */}
               <div className="space-y-2">
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                <h2 className="font-mono text-3xl font-bold tracking-tight text-primary">
                   {name}
                 </h2>
-                <p className="text-primary font-medium">{title}</p>
+                <p className="font-mono text-sm text-muted-foreground font-medium">{title}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed pt-4 max-w-[240px]">
                   I build accessible, pixel-perfect digital experiences for the web.
                 </p>
@@ -137,7 +137,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Right Column - Main Content */}
-          <div className="flex flex-col items-center justify-center h-full w-full px-6 lg:pl-8 lg:pr-16">
+          <div className="flex flex-col items-center justify-center h-full w-full lg:pl-12">
             <motion.div
               className="w-full h-full flex items-center justify-center"
               variants={containerVariants}
@@ -146,14 +146,14 @@ export function HeroSection() {
             >
               {/* Mobile Header */}
               <motion.div variants={itemVariants} className="lg:hidden mb-12 space-y-2">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground">
+                <h2 className="font-mono text-3xl font-bold tracking-tight text-primary">
                   {name}
                 </h2>
-                <p className="text-primary font-medium">{title}</p>
+                <p className="font-mono text-sm text-muted-foreground font-medium">{title}</p>
               </motion.div>
 
                 {/* Main Heading with Letter Animation */}
-              <div className="space-y-8 w-full px-4 lg:px-0">
+              <div className="space-y-8 w-full">
                 <motion.h1
                   id="hero-heading"
                   className="sr-only"
@@ -167,29 +167,29 @@ export function HeroSection() {
                     className="text-muted-foreground text-lg leading-relaxed"
                   >
                     I&apos;m a developer passionate about crafting{" "}
-                    <span className="text-foreground font-medium">accessible</span>,{" "}
-                    <span className="text-foreground font-medium">pixel-perfect</span> user
+                    <span className="text-primary font-semibold">accessible</span>,{" "}
+                    <span className="text-primary font-semibold">pixel-perfect</span> user
                     interfaces that blend thoughtful design with robust engineering. My
                     favorite work lies at the intersection of design and development,
                     creating experiences that not only look great but are meticulously
                     built for{" "}
-                    <span className="text-foreground font-medium">performance</span> and{" "}
-                    <span className="text-foreground font-medium">usability</span>.
+                    <span className="text-primary font-semibold">performance</span> and{" "}
+                    <span className="text-primary font-semibold">usability</span>.
                   </motion.p>
                 </div>
 
-                    <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
-                  I am a Junior **Backend Developer** focused on building the robust foundations that power 
-                  modern web applications. Currently, I am engineering scalable server-side solutions using 
-                  <span className="text-foreground font-medium">Node.js, Express, Spring Boot, and MongoDB</span>. 
-                  I specialize in designing <span className="text-foreground font-medium">RESTful, Graphql APIs and optimizing database schemas</span> to ensure 
+                <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
+                  I am a Junior <span className="text-primary font-semibold">Backend Developer</span> focused on building the robust foundations that power 
+                  modern web applications. Currently, I am engineering scalable server-side solutions using{" "}
+                  <span className="text-primary font-semibold">Node.js, Express, Spring Boot, and MongoDB</span>. 
+                  I specialize in designing <span className="text-primary font-semibold">RESTful, Graphql APIs and optimizing database schemas</span> to ensure 
                   data is served securely and efficiently.
                 </motion.p>
 
                 <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
-                  My approach centers on **performance and reliability**. I enjoy solving complex 
-                  problems behind the scenes—from implementing <span className="text-foreground font-medium">JWT authentication</span> 
-                  to architecting <span className="text-foreground font-medium">relational databases</span>. 
+                  My approach centers on <span className="text-primary font-semibold">performance and reliability</span>. I enjoy solving complex 
+                  problems behind the scenes—from implementing <span className="text-primary font-semibold">JWT authentication</span>{" "}
+                  to architecting <span className="text-primary font-semibold">relational databases</span>. 
                   I am currently seeking my first professional role to help a team build 
                   secure, high-performance systems.
                 </motion.p>
