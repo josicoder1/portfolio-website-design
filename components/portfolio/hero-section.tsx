@@ -61,7 +61,7 @@ export function HeroSection() {
   return (
     <section
       id="main-content"
-      className="relative min-h-screen border-b border-border bg-card/10 flex flex-col justify-between pt-24 pb-10 lg:pt-28 lg:pb-10"
+      className="relative min-h-screen border-b border-border bg-card/10 flex flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-10"
       aria-labelledby="hero-heading"
     >
       <div className="relative z-10 container mx-auto px-8 sm:px-12 lg:px-16 my-auto">
@@ -139,21 +139,21 @@ export function HeroSection() {
           {/* Right Column - Main Content */}
           <div className="flex flex-col items-center justify-center h-full w-full lg:pl-12">
             <motion.div
-              className="w-full h-full flex items-center justify-center"
+              className="w-full h-full flex flex-col justify-center"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
               {/* Mobile Header */}
-              <motion.div variants={itemVariants} className="lg:hidden mb-12 space-y-2">
-                <h2 className="font-mono text-3xl font-bold tracking-tight text-primary">
+              <motion.div variants={itemVariants} className="lg:hidden mb-3.5 sm:mb-8 space-y-1">
+                <h2 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-primary">
                   {name}
                 </h2>
                 <p className="font-mono text-sm text-muted-foreground font-medium">{title}</p>
               </motion.div>
 
                 {/* Main Heading with Letter Animation */}
-              <div className="space-y-8 w-full">
+              <div className="space-y-3 sm:space-y-6 lg:space-y-8 w-full">
                 <motion.h1
                   id="hero-heading"
                   className="sr-only"
@@ -164,7 +164,7 @@ export function HeroSection() {
                 <div aria-hidden="true">
                   <motion.p
                     variants={itemVariants}
-                    className="text-muted-foreground text-lg leading-relaxed"
+                    className="text-muted-foreground text-sm sm:text-base lg:text-lg leading-normal sm:leading-relaxed"
                   >
                     I&apos;m a developer passionate about crafting{" "}
                     <span className="text-primary font-semibold">accessible</span>,{" "}
@@ -178,7 +178,7 @@ export function HeroSection() {
                   </motion.p>
                 </div>
 
-                <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
+                <motion.p variants={itemVariants} className="text-muted-foreground text-sm sm:text-base lg:text-lg leading-normal sm:leading-relaxed">
                   I am a Junior <span className="text-primary font-semibold">Backend Developer</span> focused on building the robust foundations that power 
                   modern web applications. Currently, I am engineering scalable server-side solutions using{" "}
                   <span className="text-primary font-semibold">Node.js, Express, Spring Boot, and MongoDB</span>. 
@@ -186,7 +186,7 @@ export function HeroSection() {
                   data is served securely and efficiently.
                 </motion.p>
 
-                <motion.p variants={itemVariants} className="text-muted-foreground text-lg leading-relaxed">
+                <motion.p variants={itemVariants} className="text-muted-foreground text-sm sm:text-base lg:text-lg leading-normal sm:leading-relaxed">
                   My approach centers on <span className="text-primary font-semibold">performance and reliability</span>. I enjoy solving complex 
                   problems behind the scenes—from implementing <span className="text-primary font-semibold">JWT authentication</span>{" "}
                   to architecting <span className="text-primary font-semibold">relational databases</span>. 
@@ -195,7 +195,7 @@ export function HeroSection() {
                 </motion.p>
 
                 {/* CTA Buttons */}
-                <motion.div variants={itemVariants} className="flex flex-wrap gap-4 pt-4">
+                <motion.div variants={itemVariants} className="flex flex-wrap gap-3 sm:gap-4 pt-2 sm:pt-4">
                   <Button asChild size="lg" className="group">
                     <Link href="#projects">
                       View My Work
@@ -211,7 +211,7 @@ export function HeroSection() {
                 </motion.div>
 
                 {/* Mobile Social Links */}
-                <motion.div variants={itemVariants} className="lg:hidden pt-8">
+                <motion.div variants={itemVariants} className="lg:hidden pt-1.5 sm:pt-6">
                   <nav aria-label="Social media links">
                     <ul className="flex gap-3">
                       {socialLinks.map((social) => {
