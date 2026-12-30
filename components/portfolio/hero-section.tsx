@@ -61,10 +61,10 @@ export function HeroSection() {
   return (
     <section
       id="main-content"
-      className="relative min-h-screen border-b border-border bg-card/10 flex items-center pt-24 pb-16 lg:py-24"
+      className="relative min-h-screen border-b border-border bg-card/10 flex flex-col justify-between pt-24 pb-10 lg:pt-28 lg:pb-10"
       aria-labelledby="hero-heading"
     >
-      <div className="relative z-10 container mx-auto px-8 sm:px-12 lg:px-16">
+      <div className="relative z-10 container mx-auto px-8 sm:px-12 lg:px-16 my-auto">
           <div className="grid lg:grid-cols-[340px_1fr] items-stretch">
           {/* Left Column - Sticky Navigation */}
           <motion.div
@@ -240,7 +240,7 @@ export function HeroSection() {
 
         {/* Scroll Indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+          className="mt-12 pt-2 hidden md:flex flex-col items-center justify-center gap-2"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.5 }}
