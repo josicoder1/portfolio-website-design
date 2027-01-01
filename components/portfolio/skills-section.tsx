@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import {
   Blocks,
+  BookOpen,
   Code2,
   Database,
   FileCode2,
@@ -17,6 +18,7 @@ import {
   Terminal,
   TestTube,
   Workflow,
+  Zap,
 } from "lucide-react"
 import { SkillCard } from "./skill-card"
 
@@ -27,6 +29,7 @@ const skillCategories = [
     skills: [
       { icon: FileCode2, name: "React / Next.js", level: "Expert" },
       { icon: Blocks, name: "TypeScript", level: "Expert" },
+      { icon: Zap, name: "Vite", level: "Advanced" },
       { icon: Layers, name: "Tailwind CSS", level: "Expert" },
       { icon: Smartphone, name: "React Native", level: "Advanced" },
     ],
@@ -36,8 +39,11 @@ const skillCategories = [
     description: "Scalable APIs and server-side solutions",
     skills: [
       { icon: Server, name: "Node.js", level: "Expert" },
+      { icon: Server, name: "ASP.NET Core (.NET 8)", level: "Advanced" },
       { icon: Leaf, name: "Spring Boot", level: "Advanced" },
       { icon: Code2, name: "PHP", level: "Advanced" },
+      { icon: Layers, name: "Entity Framework Core", level: "Advanced" },
+      { icon: Database, name: "Microsoft SQL Server", level: "Advanced" },
       { icon: Database, name: "MySQL", level: "Advanced" },
       { icon: Database, name: "PostgreSQL", level: "Advanced" },
       { icon: Globe, name: "GraphQL", level: "Advanced" },
@@ -50,6 +56,7 @@ const skillCategories = [
     skills: [
       { icon: GitBranch, name: "Git / GitHub", level: "Expert" },
       { icon: Terminal, name: "Docker", level: "Advanced" },
+      { icon: BookOpen, name: "Swagger / OpenAPI", level: "Advanced" },
       { icon: Package, name: "XAMPP", level: "Advanced" },
       { icon: Settings, name: "AWS / Vercel", level: "Advanced" },
       { icon: TestTube, name: "Jest / Testing", level: "Advanced" },

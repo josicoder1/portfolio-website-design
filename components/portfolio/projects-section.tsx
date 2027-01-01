@@ -98,13 +98,47 @@ const projects: ProjectCardProps[] = [
     featured: true,
   },
   {
-    title: "coffee-website",
+    title: "PharmaCare",
     description:
-      "The project is built using HTML5, CSS3, and minimal JavaScript, making it lightweight, responsive, and easy to customize for other café or restaurant websites.",
-    tags: ["React", "vite"],
-    image: "/coffee.png",
-    githubUrl: "https://github.com/josicoder1/Coffee-Website",
-    liveUrl: "https://coffee-website-sigma-three.vercel.app",
+      "Web-based pharmacy inventory, purchasing, FEFO batch tracking, counter POS sales, returns, stocktake, and reporting system built with ASP.NET Core Web API (.NET 8), React, TypeScript, and Microsoft SQL Server.",
+    tags: ["React 18", "TypeScript", "Vite", "ASP.NET Core", ".NET 8", "EF Core", "SQL Server"],
+    image: "/pharmacare.png",
+    githubUrl: "https://github.com/josicoder1/pharmacy-inventory-sales-management-system",
+    details: {
+      overview:
+        "A full-stack Pharmacy Inventory & Sales Management System (PharmaCare) covering purchasing, FEFO (First-Expired, First-Out) batch allocation, counter POS sales, returns, stocktake, and role-based audit reporting.",
+      techStack: [
+        "React 18",
+        "TypeScript",
+        "React Router",
+        "Vite",
+        "ASP.NET Core Web API (.NET 8)",
+        "Entity Framework Core",
+        "Microsoft SQL Server",
+        "JWT Authentication",
+        "Swagger / OpenAPI",
+      ],
+      capabilities: [
+        "Transactional FEFO batch allocation and expiry tracking",
+        "Counter POS sales with VAT calculation, prescription validation, and discount approval",
+        "Purchase orders, approval workflows, and stock receiving",
+        "Stock adjustments, physical stocktake, and movement history",
+        "Sales cancellations, returns, and automated stock alerts",
+        "Role-based access control (RBAC) and audit logging",
+      ],
+      structure: [
+        {
+          name: "backend/PharmaCare.API",
+          description: "ASP.NET Core (.NET 8) REST API with EF Core, JWT auth, and Swagger documentation",
+        },
+        {
+          name: "frontend/",
+          description: "React 18 + TypeScript + Vite SPA for inventory, purchasing, POS, and reporting",
+        },
+      ],
+      architecture:
+        "The React + TypeScript frontend communicates with the ASP.NET Core (.NET 8) Web API over HTTP/JSON. Entity Framework Core manages a 24-table Microsoft SQL Server schema with transactional FEFO inventory allocation and role-based audit trails.",
+    },
   },
   {
     title: "Finance Dashboard",
