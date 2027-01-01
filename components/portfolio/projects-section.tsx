@@ -141,11 +141,12 @@ const projects: ProjectCardProps[] = [
     },
   },
   {
-    title: "Finance Dashboard",
+    title: "FinSight Finance Dashboard",
     description:
-      "Real-time financial analytics dashboard with interactive charts, portfolio tracking, and market insights.",
+      "Real-time financial analytics dashboard with interactive charts, portfolio tracking, and market insights. Currently under active development.",
     tags: ["React", "D3.js", "Node.js", "WebSocket"],
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/josicoder1/FinSight-Finance-Dashboard",
+    status: "Under Development",
   },
   {
     title: "Social Media API",

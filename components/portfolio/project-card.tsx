@@ -32,6 +32,7 @@ export interface ProjectCardProps {
   githubUrl?: string
   liveUrl?: string
   featured?: boolean
+  status?: string
   details?: ProjectDetails
 }
 
@@ -43,6 +44,7 @@ export function ProjectCard({
   githubUrl,
   liveUrl,
   featured = false,
+  status,
   details,
 }: ProjectCardProps) {
   return (
@@ -132,6 +134,11 @@ export function ProjectCard({
               {featured && (
                 <Badge variant="outline" className="text-[10px] font-mono border-primary/40 text-primary shrink-0">
                   FEATURED
+                </Badge>
+              )}
+              {status && (
+                <Badge variant="outline" className="text-[10px] font-mono border-amber-500/40 text-amber-500 shrink-0 uppercase">
+                  {status}
                 </Badge>
               )}
             </div>
