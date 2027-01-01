@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import {
+  BarChart3,
   Blocks,
   BookOpen,
   Code2,
@@ -12,6 +13,7 @@ import {
   Layers,
   Leaf,
   Package,
+  Radio,
   Server,
   Settings,
   Smartphone,
@@ -31,6 +33,7 @@ const skillCategories = [
       { icon: Blocks, name: "TypeScript", level: "Expert" },
       { icon: Zap, name: "Vite", level: "Advanced" },
       { icon: Layers, name: "Tailwind CSS", level: "Expert" },
+      { icon: BarChart3, name: "D3.js", level: "Advanced" },
       { icon: Smartphone, name: "React Native", level: "Advanced" },
     ],
   },
@@ -48,6 +51,7 @@ const skillCategories = [
       { icon: Database, name: "PostgreSQL", level: "Advanced" },
       { icon: Globe, name: "GraphQL", level: "Advanced" },
       { icon: Workflow, name: "REST APIs", level: "Expert" },
+      { icon: Radio, name: "WebSocket", level: "Advanced" },
     ],
   },
   {
