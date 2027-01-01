@@ -154,6 +154,7 @@ const projects: ProjectCardProps[] = [
       "RESTful API for a social media platform with authentication, posts, comments, and real-time notifications.",
     tags: ["Node.js", "Express", "PostgreSQL", "Redis"],
     githubUrl: "https://github.com",
+    status: "Under Development",
   },
 ]
 
